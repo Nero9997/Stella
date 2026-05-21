@@ -1,0 +1,46 @@
+class Neuron():
+    # This init function just as the same as the Neuron class, gives the hidden layer
+    # Its data to calculate, ie: input data, weights, and bias
+    def init(self, input_data=None, weights=None, bias=0):
+        self.input_data = input_data
+        self.weights = weights
+        self.bias = bias
+
+    def generate_weights(self, weight_count):
+        weights = []
+        for i in range(weight_count):
+            weights.append(round(random.uniform(-0.5, 0.5), 2))
+        print(f"weights:{weights}\n")
+        return weights
+
+    #This function is what actually does the linear transformation
+    #The activation function we're  using here is the sigmoid function which will give a value of
+    #0 or 1.
+    def activate(self,input_data, weights, bias):
+        output_data = 0
+        for i in range(len(input_data)):
+            output_data += round((input_data[i] * weights[i]), 2)
+        output_data += round(bias, 2)
+        return output_data
+
+    #activation functions
+    def sigmoid(self, x):
+        return round(1 / (1 + math.exp(-x)), 2)
+
+    def ReLU(self, x):
+        return round(max(0, x), 2)
+
+    def SoftPlus(self, x):
+        return math.log(1 + math.exp(x))
+
+    def softmax(self, x):
+        exp_x = [math.exp(i) for i in x]
+        sum_exp_x = sum(exp_x)
+        return [i / sum_exp_x for i in exp_x] 
+
+    #this is just a print function that gives a human output 
+    #of what the hidden layers data says
+    def str(self):
+        return f"Weights: {self.weights}"
+    def str(self):
+        return f"Output data: {self.activate(input_data=self.input_data, weights=self.weights, bias=self.bias)}"
