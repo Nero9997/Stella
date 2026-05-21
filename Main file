@@ -1,0 +1,60 @@
+import HiddenNeuron
+import Neuron
+import random
+def main():
+    # should I get on video games?
+    # x_1= did I clean my room?
+    # x_2= did I brush my teeth?
+    # x_3= did I take a shower?
+    # x_4= did I do my homework?
+    # x_5= did I hit the pen?
+    # x_6= did I call Arex?
+
+
+    bias = 0
+    y = 1
+
+
+    #input layer
+    input_layer = [7,3,2]
+
+
+
+    #hidden layer
+    hidden_layer = []
+    hidden_output_layer = []
+    output_layer = []
+
+    for i in range(len(input_layer)):
+        hidden_neuron = HiddenNeuron.HiddenNeuron()
+        hidden_neuron = hidden_neuron.activate(input_layer, hidden_neuron.generate_weights(len(input_layer)), bias)
+        hidden_layer.append(hidden_neuron)
+
+
+    for Neuron in hidden_layer:
+        hidden_neuron = HiddenNeuron.HiddenNeuron()
+        hidden_output_layer.append(hidden_neuron.ReLU(Neuron))
+
+
+
+
+
+    print(f"hidden_layer {hidden_layer}\n")
+    print(f"hidden_output_layer {hidden_output_layer}\n")
+
+
+
+    #output layer
+    ## This will give us the output of the hidden layer which is the input for the output layer.
+    hidden_neuron = HiddenNeuron.HiddenNeuron()
+
+    output_layer = (hidden_neuron.activate(hidden_output_layer, hidden_neuron.generate_weights(len(hidden_output_layer)), bias))
+
+    y_hat = hidden_neuron.sigmoid(output_layer)
+
+    print(f"output_layer {output_layer}\n")
+
+    print(y)
+    print(y_hat)
+
+main()
