@@ -1,7 +1,18 @@
-import HiddenNeuron
 import Neuron
 import random
-def main():
+
+def generate_weights(weight_count):
+        weights = []
+        for i in range(weight_count):
+            weights.append(round(random.uniform(-0.5, 0.5), 2))
+        print(f"weights:{weights}\n")
+        return weights
+
+
+
+
+
+def __main__():
     # should I get on video games?
     # x_1= did I clean my room?
     # x_2= did I brush my teeth?
@@ -10,51 +21,47 @@ def main():
     # x_5= did I hit the pen?
     # x_6= did I call Arex?
 
-
+   
     bias = 0
     y = 1
 
 
-    #input layer
-    input_layer = [7,3,2]
+    # Input layer
+    input_layer = [5,3,2,5,1,0]
 
 
 
-    #hidden layer
+    # Hidden layer
     hidden_layer = []
     hidden_output_layer = []
     output_layer = []
 
-    for i in range(len(input_layer)):
-        hidden_neuron = HiddenNeuron.HiddenNeuron()
-        hidden_neuron = hidden_neuron.activate(input_layer, hidden_neuron.generate_weights(len(input_layer)), bias)
-        hidden_layer.append(hidden_neuron)
+
+    
+    for i in range(4):
+        weights = generate_weights(len(input_layer))
+        hidden_neuron = Neuron.Neuron(input_layer, weights, bias)
+        hidden_layer.append(hidden_neuron) 
 
 
-    for Neuron in hidden_layer:
-        hidden_neuron = HiddenNeuron.HiddenNeuron()
-        hidden_output_layer.append(hidden_neuron.ReLU(Neuron))
-
-
-
+    for Neurons in hidden_layer:
+        hidden_output_layer.append(Neurons.ReLU(Neurons.activate(Neurons.input_data, Neurons.weights, Neurons.bias)))
 
 
     print(f"hidden_layer {hidden_layer}\n")
     print(f"hidden_output_layer {hidden_output_layer}\n")
+   
+    # Output layer
+    # This will give us the output of the hidden layer which is the input for the output layer.
+    for i in range(3):
+        output_neuron = Neuron.Neuron(hidden_output_layer, generate_weights(len(hidden_output_layer)), bias)
+        output_layer = (output_neuron.activate(hidden_output_layer, weights, bias))
 
-
-
-    #output layer
-    ## This will give us the output of the hidden layer which is the input for the output layer.
-    hidden_neuron = HiddenNeuron.HiddenNeuron()
-
-    output_layer = (hidden_neuron.activate(hidden_output_layer, hidden_neuron.generate_weights(len(hidden_output_layer)), bias))
-
-    y_hat = hidden_neuron.sigmoid(output_layer)
+    y_hat = output_neuron.sigmoid(output_layer)
 
     print(f"output_layer {output_layer}\n")
 
     print(y)
     print(y_hat)
 
-main()
+__main__()
